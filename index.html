@@ -1,50 +1,367 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>FITZONE - Train Hard, Live Strong</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITZONE | Train • Eat • Connect</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:#0a0a0a;color:#fff;overflow-x:hidden}
-:root{--gold:#FFD700;--gold2:#FFA500;--bg:#0a0a0a;--card:#1a1a1a;--green:#00ff88}
-.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
-.pill{background:var(--gold);color:#000;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px}
-.hero{padding:24px 16px;background:linear-gradient(135deg,#000,#1a1a00,#000);text-align:center;border-bottom:1px solid #333}
-.hero h1{font-size:32px;line-height:1.1}.hero h1 span{color:var(--gold);text-shadow:0 0 20px #FFD700}
-.hero p{color:#aaa;margin:10px 0 16px;font-size:14px}
-.stats{display:flex;gap:10px;justify-content:center;margin:16px 0}
-.stat{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:12px;flex:1;text-align:center}.stat b{font-size:22px;color:var(--gold);display:block}.stat small{color:#888;font-size:11px}
-.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:8px 0}.fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:35%;transition:.5s}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{white-space:nowrap;background:#1a1a1a;border:1px solid #333;padding:10px 16px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}.tab.active{background:var(--gold);color:#000;border-color:var(--gold)}
-.grid{padding:0 16px 100px;display:grid;gap:12px}
-.card{background:var(--card);border:1px solid #2a2a2a;border-radius:18px;padding:16px;position:relative;overflow:hidden}
-.card h3{font-size:16px;margin-bottom:4px}.card p{font-size:13px;color:#aaa;line-height:1.5}
-.badge{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-size:10px;font-weight:900;padding:4px 8px;border-radius:10px}
-.btn{width:100%;margin-top:12px;background:var(--gold);color:#000;border:none;padding:12px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer}
-.btn2{background:#222;color:#fff;border:1px solid #444}
-.row{display:flex;gap:10px}.row .btn{flex:1}
-.coach{background:linear-gradient(135deg,#1a1a00,#000);border:1px solid var(--gold);border-radius:18px;padding:16px;margin:0 16px 16px}
-.coach b{color:var(--gold)}
-input,select,textarea{width:100%;background:#222;border:1px solid #444;color:#fff;padding:12px;border-radius:12px;margin:6px 0;font-size:14px}
-.chat{max-height:180px;overflow:auto;background:#000;border-radius:12px;padding:10px;margin:10px 0;font-size:13px;line-height:1.6}
-.leader{display:flex;align-items:center;gap:12px;padding:10px;background:#222;border-radius:12px;margin:6px 0}.avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;justify-content:space-around;padding:10px 0 18px;z-index:50}
-.nav{ text-align:center;font-size:11px;color:#888;cursor:pointer}.nav.active{color:var(--gold)}.nav div{font-size:22px}
-.hidden{display:none!important}
-.progress-ring{width:80px;height:80px;border-radius:50%;background:conic-gradient(var(--gold) 35%,#333 0);display:flex;align-items:center;justify-content:center;margin:10px auto}.inner{width:62px;height:62px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:12px 18px;border-radius:20px;font-weight:900;z-index:99;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-</style></head><body>
-<div class="top"><div class="logo">FIT<span>ZONE</span> 💪</div><div class="pill" onclick="showToast('🔥 Streak saved!')">🔥 <span id="streakTop">7</span> DAY STREAK</div></div>
+:root {
+  --gold:#d4af37;
+  --black:#090909;
+  --panel:#171717;
+  --muted:#999;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+  padding-bottom:85px;
+}
+header{
+  padding:22px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #292929;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold);color:black;
+  display:grid;place-items:center;font-weight:bold;
+}
+main{max-width:850px;margin:auto;padding:18px}
+section{display:none}
+section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:27px;margin:12px 0}
+h2{font-size:20px;margin:20px 0 12px}
+p{color:var(--muted);line-height:1.5}
+.gold{color:var(--gold)}
+.card{
+  background:var(--panel);border:1px solid #292929;
+  border-radius:16px;padding:18px;margin:12px 0;
+}
+.hero{
+  background:linear-gradient(135deg,#29220e,#171717 65%);
+  border:1px solid #66521d;border-radius:20px;
+  padding:24px;margin:15px 0;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;padding:16px 5px}
+.stat strong{display:block;color:var(--gold);font-size:24px;margin-bottom:6px}
+button{
+  border:0;border-radius:10px;padding:12px 16px;
+  background:var(--gold);color:#111;font-weight:bold;
+  cursor:pointer;margin-top:10px;
+}
+button.secondary{background:#292929;color:white}
+button:active{transform:scale(.97)}
+input,textarea,select{
+  width:100%;padding:13px;margin:7px 0;
+  background:#222;color:white;border:1px solid #444;
+  border-radius:9px;font:inherit;
+}
+textarea{min-height:75px;resize:vertical}
+.workout{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer{text-align:center;font-size:48px;color:var(--gold);font-weight:bold;margin:20px}
+nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#111;border-top:1px solid #333;
+  display:flex;justify-content:space-around;
+  padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+  z-index:10;
+}
+nav button{
+  background:transparent;color:#aaa;padding:7px 4px;
+  margin:0;font-size:11px;display:flex;
+  flex-direction:column;align-items:center;gap:5px;
+}
+nav button.active{color:var(--gold)}
+nav span{font-size:20px}
+.small{font-size:13px;color:var(--muted)}
+.item{padding:12px 0;border-bottom:1px solid #333}
+</style>
+</head>
+<body>
 
-<div class="hero">
-<h1>TRAIN HARD.<br><span>LIVE STRONG.</span></h1>
-<p>Your gym, your food, your coach, your friends — all in one place. No gym needed.</p>
-<div class="stats">
-<div class="stat"><b id="xpVal">1,250</b><small>XP • Level <span id="lvlVal">5</span></small><div class="bar"><div class="fill" id="xpBar"></div></div></div>
-<div class="stat"><b id="kcalVal">1,850</b><small>CALORIES TODAY</small><div style="font-size:11px;margin-top:6px;color:var(--green)">Goal: 2,500 🔥</div></div>
-<div class="stat"><b id="workoutsVal">24</b><small>WORKOUTS DONE</small><div style="font-size:11px;margin-top:6px">🏆 3 Badges</div></div>
-</div>
-<div class="row"><button class="btn" onclick="startWorkout()">▶️ START TODAY'S WORKOUT</button><button class="btn btn2" onclick="askCoach()">🤖 ASK COACH</button></div>
-</div>
+<header>
+  <div class="logo">FIT<span>ZONE</span></div>
+  <div class="avatar" id="avatar">F</div>
+</header>
 
-<div class="tabs" id="tabs">
-<div class="tab active" onclick="filter
+<main>
+
+<section id="home" class="active">
+  <p class="gold">WELCOME TO FITZONE</p>
+  <h1>Train. Eat. Connect.</h1>
+  <div class="hero">
+    <p class="gold">YOUR FITNESS JOURNEY</p>
+    <h2>Make today count.</h2>
+    <p>Build healthy habits, stay active and celebrate your progress.</p>
+    <button onclick="showPage('workouts')">Start a workout →</button>
+  </div>
+  <div class="stats">
+    <div class="card stat"><strong id="streak">0</strong><p>Day streak</p></div>
+    <div class="card stat"><strong id="xp">0</strong><p>XP points</p></div>
+    <div class="card stat"><strong id="water">0</strong><p>Water cups</p></div>
+  </div>
+  <div class="card">
+    <h2>Daily check-in</h2>
+    <p>Have you checked in today?</p>
+    <button onclick="checkIn()">Complete check-in</button>
+    <p id="checkMessage" class="small"></p>
+  </div>
+  <div class="card">
+    <h2>Today's goal</h2>
+    <p>Try a little movement, drink water and take breaks when needed.</p>
+  </div>
+</section>
+
+<section id="workouts">
+  <p class="gold">MOVE YOUR WAY</p>
+  <h1>Workouts</h1>
+  <p>Choose an activity that feels right for you today.</p>
+  <div class="card">
+    <div class="workout"><div><h3>Walking</h3><p>Easy movement</p></div><button onclick="startTimer(10)">Start</button></div>
+  </div>
+  <div class="card">
+    <div class="workout"><div><h3>Stretching</h3><p>Gentle mobility</p></div><button onclick="startTimer(5)">Start</button></div>
+  </div>
+  <div class="card">
+    <div class="workout"><div><h3>Dance break</h3><p>Move to music</p></div><button onclick="startTimer(10)">Start</button></div>
+  </div>
+  <div class="card">
+    <div class="workout"><div><h3>Bodyweight basics</h3><p>Beginner-friendly activity</p></div><button onclick="startTimer(8)">Start</button></div>
+  </div>
+  <div class="card">
+    <h2>Workout timer</h2>
+    <div class="timer" id="timer">00:00</div>
+    <p id="timerMessage" style="text-align:center">Choose an activity to begin.</p>
+    <div style="text-align:center">
+      <button class="secondary" onclick="pauseTimer()">Pause</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <p class="gold">FUEL YOUR DAY</p>
+  <h1>Food journal</h1>
+  <div class="card">
+    <h2>Add a meal</h2>
+    <input id="meal" placeholder="What did you eat?">
+    <select id="mealType">
+      <option>Breakfast</option><option>Lunch</option>
+      <option>Dinner</option><option>Snack</option>
+    </select>
+    <button onclick="addMeal()">Save meal</button>
+  </div>
+  <div class="card">
+    <h2>My meals</h2>
+    <div id="mealList"><p>No meals added yet.</p></div>
+  </div>
+  <div class="card">
+    <h2>Water tracker</h2>
+    <p>Keep water nearby throughout your day.</p>
+    <button onclick="addWater()">+ Add a cup of water</button>
+    <p id="waterMessage"></p>
+  </div>
+</section>
+
+<section id="music">
+  <p class="gold">YOUR SOUNDTRACK</p>
+  <h1>Music</h1>
+  <div class="card">
+    <h2>Find your music</h2>
+    <p>Open your favourite music service and choose something you enjoy.</p>
+    <button onclick="window.open('https://open.spotify.com/','_blank')">Open Spotify</button>
+    <button class="secondary" onclick="window.open('https://music.youtube.com/','_blank')">YouTube Music</button>
+  </div>
+  <div class="card">
+    <h2>My favourite song</h2>
+    <input id="song" placeholder="Song name">
+    <button onclick="saveSong()">Save song</button>
+    <p id="songSaved"></p>
+  </div>
+</section>
+
+<section id="friends">
+  <p class="gold">STAY CONNECTED</p>
+  <h1>Friends</h1>
+  <div class="card">
+    <h2>Add a friend</h2>
+    <input id="friendName" placeholder="Friend's display name">
+    <button onclick="addFriend()">Add friend</button>
+  </div>
+  <div class="card">
+    <h2>My friends</h2>
+    <div id="friendList"><p>No friends added yet.</p></div>
+  </div>
+  <p class="small">This demo stores friends on this device. It does not send friend requests online.</p>
+</section>
+
+<section id="profile">
+  <p class="gold">YOUR SPACE</p>
+  <h1>My profile</h1>
+  <div class="card" style="text-align:center">
+    <div class="avatar" style="width:75px;height:75px;margin:auto;font-size:30px" id="bigAvatar">F</div>
+    <h2 id="profileName">FitZone Member</h2>
+    <p id="profileBio">Welcome to my FitZone profile!</p>
+  </div>
+  <div class="card">
+    <h2>Edit profile</h2>
+    <input id="nameInput" placeholder="Your display name">
+    <textarea id="bioInput" placeholder="Write a short bio"></textarea>
+    <button onclick="saveProfile()">Save profile</button>
+  </div>
+  <div class="card">
+    <h2>My progress</h2>
+    <p>Streak: <span id="profileStreak">0</span> days</p>
+    <p>XP: <span id="profileXP">0</span></p>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button data-page="workouts" onclick="showPage('workouts')"><span>✦</span>Workout</button>
+  <button data-page="food" onclick="showPage('food')"><span>♧</span>Food</button>
+  <button data-page="music" onclick="showPage('music')"><span>♫</span>Music</button>
+  <button data-page="friends" onclick="showPage('friends')"><span>♙</span>Friends</button>
+  <button data-page="profile" onclick="showPage('profile')"><span>◎</span>Profile</button>
+</nav>
+
+<script>
+const defaults = {
+  streak:0,xp:0,water:0,lastCheck:"",
+  meals:[],friends:[],song:"",
+  name:"FitZone Member",bio:"Welcome to my FitZone profile!"
+};
+
+let data;
+try {
+  data={...defaults,...JSON.parse(localStorage.getItem("fitzone_data")||"{}")};
+} catch(e) { data={...defaults}; }
+
+function save(){
+  localStorage.setItem("fitzone_data",JSON.stringify(data));
+  updateUI();
+}
+
+function updateUI(){
+  document.getElementById("streak").textContent=data.streak;
+  document.getElementById("xp").textContent=data.xp;
+  document.getElementById("water").textContent=data.water;
+  document.getElementById("profileStreak").textContent=data.streak;
+  document.getElementById("profileXP").textContent=data.xp;
+  document.getElementById("profileName").textContent=data.name;
+  document.getElementById("profileBio").textContent=data.bio;
+  document.getElementById("avatar").textContent=(data.name[0]||"F").toUpperCase();
+  document.getElementById("bigAvatar").textContent=(data.name[0]||"F").toUpperCase();
+  document.getElementById("mealList").innerHTML=data.meals.length
+    ? data.meals.map(m=>`<div class="item"><b>${escapeHTML(m.type)}</b><p>${escapeHTML(m.name)}</p></div>`).join("")
+    : "<p>No meals added yet.</p>";
+  document.getElementById("friendList").innerHTML=data.friends.length
+    ? data.friends.map(f=>`<div class="item">♙ ${escapeHTML(f)}</div>`).join("")
+    : "<p>No friends added yet.</p>";
+  document.getElementById("songSaved").textContent=data.song?"Saved: "+data.song:"";
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showPage(page){
+  document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  window.scrollTo(0,0);
+}
+
+function checkIn(){
+  const today=new Date().toDateString();
+  if(data.lastCheck===today){
+    document.getElementById("checkMessage").textContent="You've already checked in today. Great job!";
+    return;
+  }
+  data.streak++;
+  data.xp+=10;
+  data.lastCheck=today;
+  save();
+  document.getElementById("checkMessage").textContent="Check-in complete! +10 XP";
+}
+
+function addWater(){
+  data.water++;
+  data.xp+=1;
+  save();
+  document.getElementById("waterMessage").textContent="Water logged!";
+}
+
+function addMeal(){
+  const name=document.getElementById("meal").value.trim();
+  if(!name)return alert("Please enter a meal.");
+  data.meals.unshift({name,type:document.getElementById("mealType").value});
+  document.getElementById("meal").value="";
+  save();
+}
+
+function addFriend(){
+  const name=document.getElementById("friendName").value.trim();
+  if(!name)return alert("Enter a display name.");
+  data.friends.push(name);
+  document.getElementById("friendName").value="";
+  save();
+}
+
+function saveSong(){
+  data.song=document.getElementById("song").value.trim();
+  save();
+}
+
+function saveProfile(){
+  data.name=document.getElementById("nameInput").value.trim()||"FitZone Member";
+  data.bio=document.getElementById("bioInput").value.trim()||"Welcome to my FitZone profile!";
+  save();
+  alert("Profile saved!");
+}
+
+let remaining=0,interval=null;
+function showTime(){
+  const m=String(Math.floor(remaining/60)).padStart(2,"0");
+  const s=String(remaining%60).padStart(2,"0");
+  document.getElementById("timer").textContent=m+":"+s;
+}
+function startTimer(minutes){
+  clearInterval(interval);
+  remaining=minutes*60;
+  showTime();
+  document.getElementById("timerMessage").textContent="Timer running";
+  interval=setInterval(()=>{
+    if(remaining>0){remaining--;showTime();}
+    else{
+      clearInterval(interval);
+      interval=null;
+      document.getElementById("timerMessage").textContent="Session complete! Remember to rest.";
+      data.xp+=5;save();
+    }
+  },1000);
+}
+function pauseTimer(){
+  clearInterval(interval);interval=null;
+  document.getElementById("timerMessage").textContent="Timer paused";
+}
+function resetTimer(){
+  clearInterval(interval);interval=null;remaining=0;showTime();
+  document.getElementById("timerMessage").textContent="Timer reset";
+}
+
+updateUI();
+</script>
+</body>
+</html>
