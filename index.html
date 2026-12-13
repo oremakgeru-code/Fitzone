@@ -1,318 +1,50 @@
--- ============================================
--- FITZONE SEAS - FIRST SEA GENERATOR
--- Made for Oremakgeru - Paste in ServerScriptService
--- ============================================
-local Players = game:GetService("Players")
-local DataStoreService = game:GetService("DataStoreService")
-local LevelStore = DataStoreService:GetDataStore("FitzoneLevelV1")
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FITZONE - Train Hard, Live Strong</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:#0a0a0a;color:#fff;overflow-x:hidden}
+:root{--gold:#FFD700;--gold2:#FFA500;--bg:#0a0a0a;--card:#1a1a1a;--green:#00ff88}
+.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
+.pill{background:var(--gold);color:#000;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px}
+.hero{padding:24px 16px;background:linear-gradient(135deg,#000,#1a1a00,#000);text-align:center;border-bottom:1px solid #333}
+.hero h1{font-size:32px;line-height:1.1}.hero h1 span{color:var(--gold);text-shadow:0 0 20px #FFD700}
+.hero p{color:#aaa;margin:10px 0 16px;font-size:14px}
+.stats{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.stat{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:12px;flex:1;text-align:center}.stat b{font-size:22px;color:var(--gold);display:block}.stat small{color:#888;font-size:11px}
+.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:8px 0}.fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:35%;transition:.5s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;background:#1a1a1a;border:1px solid #333;padding:10px 16px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}.tab.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.grid{padding:0 16px 100px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid #2a2a2a;border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.card h3{font-size:16px;margin-bottom:4px}.card p{font-size:13px;color:#aaa;line-height:1.5}
+.badge{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-size:10px;font-weight:900;padding:4px 8px;border-radius:10px}
+.btn{width:100%;margin-top:12px;background:var(--gold);color:#000;border:none;padding:12px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer}
+.btn2{background:#222;color:#fff;border:1px solid #444}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.coach{background:linear-gradient(135deg,#1a1a00,#000);border:1px solid var(--gold);border-radius:18px;padding:16px;margin:0 16px 16px}
+.coach b{color:var(--gold)}
+input,select,textarea{width:100%;background:#222;border:1px solid #444;color:#fff;padding:12px;border-radius:12px;margin:6px 0;font-size:14px}
+.chat{max-height:180px;overflow:auto;background:#000;border-radius:12px;padding:10px;margin:10px 0;font-size:13px;line-height:1.6}
+.leader{display:flex;align-items:center;gap:12px;padding:10px;background:#222;border-radius:12px;margin:6px 0}.avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;justify-content:space-around;padding:10px 0 18px;z-index:50}
+.nav{ text-align:center;font-size:11px;color:#888;cursor:pointer}.nav.active{color:var(--gold)}.nav div{font-size:22px}
+.hidden{display:none!important}
+.progress-ring{width:80px;height:80px;border-radius:50%;background:conic-gradient(var(--gold) 35%,#333 0);display:flex;align-items:center;justify-content:center;margin:10px auto}.inner{width:62px;height:62px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:12px 18px;border-radius:20px;font-weight:900;z-index:99;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style></head><body>
+<div class="top"><div class="logo">FIT<span>ZONE</span> 💪</div><div class="pill" onclick="showToast('🔥 Streak saved!')">🔥 <span id="streakTop">7</span> DAY STREAK</div></div>
 
--- SETTINGS
-local SEA_NAME = "First Sea"
-local MAX_LEVEL_SEA1 = 1000
-local SEA2_REQUIRED_LEVEL = 650
+<div class="hero">
+<h1>TRAIN HARD.<br><span>LIVE STRONG.</span></h1>
+<p>Your gym, your food, your coach, your friends — all in one place. No gym needed.</p>
+<div class="stats">
+<div class="stat"><b id="xpVal">1,250</b><small>XP • Level <span id="lvlVal">5</span></small><div class="bar"><div class="fill" id="xpBar"></div></div></div>
+<div class="stat"><b id="kcalVal">1,850</b><small>CALORIES TODAY</small><div style="font-size:11px;margin-top:6px;color:var(--green)">Goal: 2,500 🔥</div></div>
+<div class="stat"><b id="workoutsVal">24</b><small>WORKOUTS DONE</small><div style="font-size:11px;margin-top:6px">🏆 3 Badges</div></div>
+</div>
+<div class="row"><button class="btn" onclick="startWorkout()">▶️ START TODAY'S WORKOUT</button><button class="btn btn2" onclick="askCoach()">🤖 ASK COACH</button></div>
+</div>
 
--- ISLANDS - First Sea (Positions)
-local ISLANDS = {
-	{name="Starter Island", pos=Vector3.new(0, 10, 0), size=Vector3.new(120, 10, 120), color=Color3.fromRGB(85, 170, 85), level="1-10", npc="Starter Trainer"},
-	{name="Jungle", pos=Vector3.new(300, 10, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(34, 139, 34), level="10-30", npc="Jungle Explorer"},
-	{name="Pirate Village", pos=Vector3.new(600, 10, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(180, 140, 80), level="30-60", npc="Pirate Chief"},
-	{name="Desert", pos=Vector3.new(900, 10, 0), size=Vector3.new(150, 10, 150), color=Color3.fromRGB(230, 200, 100), level="60-120", npc="Desert King"},
-	{name="Frozen Village", pos=Vector3.new(1200, 10, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(180, 220, 255), level="120-200", npc="Snow Chief"},
-	{name="Marine Fortress", pos=Vector3.new(1500, 10, 0), size=Vector3.new(150, 10, 150), color=Color3.fromRGB(120, 120, 140), level="200-300", npc="Marine Captain"},
-	{name="Skylands", pos=Vector3.new(1800, 80, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(200, 230, 255), level="300-400", npc="Sky Guard"},
-	{name="Prison", pos=Vector3.new(2100, 10, 0), size=Vector3.new(150, 10, 150), color=Color3.fromRGB(90, 90, 90), level="400-500", npc="Detective Kade"},
-	{name="Colosseum", pos=Vector3.new(2400, 10, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(200, 160, 60), level="500-600", npc="Captain Dawn"},
-	{name="Magma Village", pos=Vector3.new(2700, 10, 0), size=Vector3.new(150, 10, 150), color=Color3.fromRGB(180, 60, 20), level="600-700", npc="Magma Elder"},
-	{name="Underwater City", pos=Vector3.new(3000, -20, 0), size=Vector3.new(140, 10, 140), color=Color3.fromRGB(0, 120, 180), level="700-800", npc="Fisherman"},
-	{name="Upper Skylands", pos=Vector3.new(3300, 120, 0), size=Vector3.new(130, 10, 130), color=Color3.fromRGB(255, 255, 255), level="800-900", npc="Sky King"},
-	{name="Fountain City", pos=Vector3.new(3600, 10, 0), size=Vector3.new(160, 10, 160), color=Color3.fromRGB(255, 200, 200), level="900-1000", npc="Fountain Mayor"},
-}
-
--- FRUITS - Your Own Names (No Gas, Tiger, T-Rex, Spin)
-local FRUITS = {
-	{name="Boom Fruit", rarity="Common", color=Color3.fromRGB(40,40,40), price=5000},
-	{name="Thorn Fruit", rarity="Common", color=Color3.fromRGB(60,60,60), price=8000},
-	{name="Slice Fruit", rarity="Common", color=Color3.fromRGB(255,255,255), price=10000},
-	{name="Bounce Fruit", rarity="Common", color=Color3.fromRGB(255,220,0), price=12000},
-	{name="Fog Fruit", rarity="Common", color=Color3.fromRGB(150,150,150), price=15000},
-	{name="Inferno Fruit", rarity="Uncommon", color=Color3.fromRGB(255,80,0), price=250000},
-	{name="Eagle Fruit", rarity="Uncommon", color=Color3.fromRGB(255,200,0), price=300000},
-	{name="Frost Fruit", rarity="Uncommon", color=Color3.fromRGB(150,220,255), price=350000},
-	{name="Dune Fruit", rarity="Uncommon", color=Color3.fromRGB(200,170,80), price=400000},
-	{name="Abyss Fruit", rarity="Rare", color=Color3.fromRGB(80,0,150), price=500000},
-	{name="Crystal Fruit", rarity="Rare", color=Color3.fromRGB(255,255,255), price=600000},
-	{name="Flash Fruit", rarity="Rare", color=Color3.fromRGB(255,255,150), price=650000},
-	{name="Stretch Fruit", rarity="Rare", color=Color3.fromRGB(20,20,20), price=700000},
-	{name="Wall Fruit", rarity="Rare", color=Color3.fromRGB(255,215,0), price=750000},
-	{name="Spirit Fruit", rarity="Legendary", color=Color3.fromRGB(200,255,255), price=900000},
-	{name="Lava Fruit", rarity="Legendary", color=Color3.fromRGB(200,30,0), price=1000000},
-	{name="Tremor Fruit", rarity="Legendary", color=Color3.fromRGB(255,255,255), price=1200000},
-	{name="Titan Fruit", rarity="Legendary", color=Color3.fromRGB(255,200,0), price=1500000},
-	{name="Heart Fruit", rarity="Legendary", color=Color3.fromRGB(255,100,180), price=1400000},
-	{name="Web Fruit", rarity="Legendary", color=Color3.fromRGB(50,50,50), price=1500000},
-	{name="Echo Fruit", rarity="Legendary", color=Color3.fromRGB(0,150,255), price=1600000},
-	{name="Blaze Bird Fruit", rarity="Mythical", color=Color3.fromRGB(255,120,0), price=2000000},
-	{name="Gate Fruit", rarity="Mythical", color=Color3.fromRGB(150,0,255), price=2200000},
-	{name="Punish Fruit", rarity="Mythical", color=Color3.fromRGB(255,0,0), price=2300000},
-	{name="Storm Fruit", rarity="Mythical", color=Color3.fromRGB(180,240,255), price=2400000},
-	{name="Crush Fruit", rarity="Mythical", color=Color3.fromRGB(120,0,200), price=2500000},
-	{name="Colossus Fruit", rarity="Mythical", color=Color3.fromRGB(150,100,50), price=2600000},
-	{name="Dough Fruit", rarity="Mythical", color=Color3.fromRGB(255,180,220), price=2700000},
-	{name="Nightmare Fruit", rarity="Mythical", color=Color3.fromRGB(0,0,0), price=2800000},
-	{name="Poison Fruit", rarity="Mythical", color=Color3.fromRGB(0,200,50), price=2900000},
-	{name="Mind Fruit", rarity="Mythical", color=Color3.fromRGB(255,100,255), price=3000000},
-	{name="Gold Dragon Fruit", rarity="Mythical", color=Color3.fromRGB(255,215,0), price=5000000},
-	{name="Panther Fruit", rarity="Mythical", color=Color3.fromRGB(20,20,20), price=4000000},
-	{name="Fox Fire Fruit", rarity="Mythical", color=Color3.fromRGB(0,150,255), price=4500000},
-	{name="Snow Beast Fruit", rarity="Mythical", color=Color3.fromRGB(255,255,255), price=3800000},
-	{name="Blast Fruit", rarity="Common", color=Color3.fromRGB(180,180,180), price=20000},
-	{name="Builder Fruit", rarity="Mythical", color=Color3.fromRGB(255,215,0), price=3500000},
-}
-
--- BUILD ISLANDS
-local seaFolder = Instance.new("Folder")
-seaFolder.Name = "FirstSea"
-seaFolder.Parent = workspace
-
-for _, island in ipairs(ISLANDS) do
-	local part = Instance.new("Part")
-	part.Name = island.name
-	part.Position = island.pos
-	part.Size = island.size
-	part.Anchored = true
-	part.Color = island.color
-	part.Material = Enum.Material.Grass
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.Parent = seaFolder
-
-	-- Island Label
-	local bill = Instance.new("BillboardGui")
-	bill.Size = UDim2.new(0, 200, 0, 60)
-	bill.StudsOffset = Vector3.new(0, 15, 0)
-	bill.AlwaysOnTop = true
-	bill.Parent = part
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1,0,1,0)
-	label.BackgroundTransparency = 1
-	label.Text = island.name .. "\nLvl " .. island.level
-	label.TextScaled = true
-	label.TextColor3 = Color3.fromRGB(255,215,0)
-	label.Font = Enum.Font.GothamBold
-	label.Parent = bill
-
-	-- NPC Spawner
-	local npc = Instance.new("Part")
-	npc.Name = "NPC_"..island.npc
-	npc.Position = island.pos + Vector3.new(0, 8, 20)
-	npc.Size = Vector3.new(6, 12, 6)
-	npc.Anchored = true
-	npc.Color = Color3.fromRGB(255, 200, 0)
-	npc.BrickColor = BrickColor.new("Bright yellow")
-	npc.Parent = seaFolder
-
-	local npcBill = Instance.new("BillboardGui")
-	npcBill.Size = UDim2.new(0, 180, 0, 50)
-	npcBill.StudsOffset = Vector3.new(0, 12, 0)
-	npcBill.AlwaysOnTop = true
-	npcBill.Parent = npc
-	local npcLabel = Instance.new("TextLabel")
-	npcLabel.Size = UDim2.new(1,0,1,0)
-	npcLabel.BackgroundTransparency = 1
-	npcLabel.Text = "🗣️ " .. island.npc
-	npcLabel.TextScaled = true
-	npcLabel.TextColor3 = Color3.fromRGB(255,255,255)
-	npcLabel.Font = Enum.Font.GothamBold
-	npcLabel.Parent = npcBill
-
-	-- Trees
-	for i=1,5 do
-		local tree = Instance.new("Part")
-		tree.Position = island.pos + Vector3.new(math.random(-50,50), 12, math.random(-50,50))
-		tree.Size = Vector3.new(4, 12, 4)
-		tree.Anchored = true
-		tree.Color = Color3.fromRGB(100, 60, 20)
-		tree.Parent = seaFolder
-		local leaf = Instance.new("Part")
-		leaf.Position = tree.Position + Vector3.new(0, 10, 0)
-		leaf.Size = Vector3.new(10, 8, 10)
-		leaf.Anchored = true
-		leaf.Shape = Enum.PartType.Ball
-		leaf.Color = Color3.fromRGB(0, 150, 0)
-		leaf.Parent = seaFolder
-	end
-end
-
--- DAWNSON INVESTIGATION QUEST - Sea 2 Gate
-local dawnsonQuest = {
-	{name="Investigate Dawnson", requiredLevel=650, steps={
-		"Talk to Detective Kade in Prison",
-		"Find Dawnson's Broken Sword in Magma Village",
-		"Talk to Fisherman in Underwater City",
-		"Return to Detective Kade - Get Sea 2 Key",
-		"Talk to Captain Dawn in Colosseum - Go to Sea 2"
-	}}
-}
-
--- FRUIT SPAWNER - Spawns random fruit every 60 sec
-local fruitFolder = Instance.new("Folder")
-fruitFolder.Name = "Fruits"
-fruitFolder.Parent = workspace
-
-local function spawnFruit()
-	local data = FRUITS[math.random(1, #FRUITS)]
-	local island = ISLANDS[math.random(1, #ISLANDS)]
-	local fruit = Instance.new("Part")
-	fruit.Name = data.name
-	fruit.Position = island.pos + Vector3.new(math.random(-30,30), 12, math.random(-30,30))
-	fruit.Size = Vector3.new(4, 4, 4)
-	fruit.Shape = Enum.PartType.Ball
-	fruit.Anchored = true
-	fruit.Color = data.color
-	fruit.Material = Enum.Material.Neon
-	fruit.Parent = fruitFolder
-
-	local bill = Instance.new("BillboardGui")
-	bill.Size = UDim2.new(0, 160, 0, 40)
-	bill.StudsOffset = Vector3.new(0, 8, 0)
-	bill.AlwaysOnTop = true
-	bill.Parent = fruit
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1,0,1,0)
-	label.BackgroundTransparency = 1
-	label.Text = "🍎 " .. data.name .. "\n" .. data.rarity
-	label.TextScaled = true
-	label.TextColor3 = Color3.fromRGB(255,255,255)
-	label.Font = Enum.Font.GothamBold
-	label.Parent = bill
-
-	local light = Instance.new("PointLight")
-	light.Color = data.color
-	light.Range = 20
-	light.Brightness = 2
-	light.Parent = fruit
-	print("Fitzone: Spawned " .. data.name .. " at " .. island.name)
-end
-
--- PLAYER DATA - Level, Beli, Fruit, Dawnson Quest
-local function onPlayerAdded(player)
-	local leaderstats = Instance.new("Folder")
-	leaderstats.Name = "leaderstats"
-	leaderstats.Parent = player
-
-	local level = Instance.new("IntValue")
-	level.Name = "Level"
-	level.Value = 1
-	level.Parent = leaderstats
-
-	local beli = Instance.new("IntValue")
-	beli.Name = "Beli"
-	beli.Value = 0
-	beli.Parent = leaderstats
-
-	local fruit = Instance.new("StringValue")
-	fruit.Name = "Fruit"
-	fruit.Value = "None"
-	fruit.Parent = player
-
-	local dawnsonStep = Instance.new("IntValue")
-	dawnsonStep.Name = "DawnsonQuestStep"
-	dawnsonStep.Value = 0
-	dawnsonStep.Parent = player
-
-	local sea2Key = Instance.new("BoolValue")
-	sea2Key.Name = "HasSea2Key"
-	sea2Key.Value = false
-	sea2Key.Parent = player
-
-	-- Load Saved
-	local success, data = pcall(function() return LevelStore:GetAsync(player.UserId) end)
-	if success and data then
-		level.Value = data.Level or 1
-		beli.Value = data.Beli or 0
-		fruit.Value = data.Fruit or "None"
-		dawnsonStep.Value = data.DawnsonStep or 0
-		sea2Key.Value = data.HasSea2Key or false
-	end
-
-	-- Spawn at Starter Island
-	player.CharacterAdded:Connect(function(char)
-		task.wait(0.5)
-		local hrp = char:WaitForChild("HumanoidRootPart")
-		hrp.CFrame = CFrame.new(0, 20, 0)
-	end)
-
-	-- Auto Save when leaving
-	player.AncestryChanged:Connect(function()
-		pcall(function()
-			LevelStore:SetAsync(player.UserId, {Level=level.Value, Beli=beli.Value, Fruit=fruit.Value, DawnsonStep=dawnsonStep.Value, HasSea2Key=sea2Key.Value})
-		end)
-	end)
-end
-
-Players.PlayerAdded:Connect(onPlayerAdded)
-
--- GIVE XP WHEN PLAYER KILLS NPC / TRAINING DUMMY
--- To test: Touch a training dummy to gain XP
-local dummy = Instance.new("Part")
-dummy.Name = "TrainingDummy - Punch Me For XP"
-dummy.Position = Vector3.new(0, 15, 30)
-dummy.Size = Vector3.new(6, 12, 6)
-dummy.Anchored = true
-dummy.Color = Color3.fromRGB(200, 100, 100)
-dummy.Parent = seaFolder
-
-dummy.Touched:Connect(function(hit)
-	local player = Players:GetPlayerFromCharacter(hit.Parent)
-	if player then
-		local stats = player:FindFirstChild("leaderstats")
-		if stats then
-			stats.Level.Value += 1
-			stats.Beli.Value += 100
-			print(player.Name .. " is now Level " .. stats.Level.Value)
-		end
-	end
-end)
-
--- SEA 2 GATE CHECK - At Colosseum
-local gate = Instance.new("Part")
-gate.Name = "SEA2_GATE - Need Level 650 + Dawnson Quest"
-gate.Position = Vector3.new(2400, 15, -50)
-gate.Size = Vector3.new(20, 20, 5)
-gate.Anchored = true
-gate.Color = Color3.fromRGB(150, 0, 255)
-gate.Material = Enum.Material.Neon
-gate.Parent = seaFolder
-
-gate.Touched:Connect(function(hit)
-	local player = Players:GetPlayerFromCharacter(hit.Parent)
-	if not player then return end
-	local stats = player:FindFirstChild("leaderstats")
-	local questStep = player:FindFirstChild("DawnsonQuestStep")
-	local hasKey = player:FindFirstChild("HasSea2Key")
-	if stats and questStep and hasKey then
-		if stats.Level.Value >= SEA2_REQUIRED_LEVEL and questStep.Value >= 4 and hasKey.Value then
-			print("✅ " .. player.Name .. " CAN GO TO SEA 2!")
-			-- Teleport to Sea 2 Spawn (you will build Sea 2 at 5000,10,0)
-			local char = player.Character
-			if char and char:FindFirstChild("HumanoidRootPart") then
-				char.HumanoidRootPart.CFrame = CFrame.new(5000, 20, 0)
-			end
-		else
-			print("❌ " .. player.Name .. " needs Level 650 + Dawnson Quest Done. Current Level: " .. stats.Level.Value .. " Quest Step: " .. questStep.Value)
-		end
-	end
-end)
-
--- SPAWN FRUITS LOOP
-task.spawn(function()
-	while true do
-		task.wait(60)
-		spawnFruit()
-	end
-end)
-
--- SPAWN 5 FRUITS AT START
-for i=1,5 do spawnFruit() end
-
-print("✅ FITZONE SEAS - FIRST SEA LOADED! Islands: " .. #ISLANDS .. " Fruits: " .. #FRUITS)
-print("✅ Dawnson Quest Active - Need Level 650 to go to Sea 2")
+<div class="tabs" id="tabs">
+<div class="tab active" onclick="filter
