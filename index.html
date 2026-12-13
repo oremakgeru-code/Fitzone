@@ -5,285 +5,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FitZone</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;background:#111;
- border-bottom:1px solid #292929;
- display:flex;justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:#a3e635}
-button{
- background:#a3e635;color:#111;
- border:0;padding:13px 18px;
- border-radius:10px;font-weight:bold;
- cursor:pointer;
-}
-input{
- width:100%;padding:14px;margin:8px 0;
- border-radius:9px;border:1px solid #333;
- background:#191919;color:white;
-}
-main{max-width:850px;margin:auto;padding:20px}
-.card{
- background:#151515;border:1px solid #292929;
- border-radius:15px;padding:20px;margin:15px 0;
-}
-h1{font-size:32px}
-h2{font-size:20px}
-.muted{color:#999}
-.green{color:#a3e635}
-.auth{max-width:420px;margin:50px auto}
-.tabs{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;margin:15px 0;
-}
-.tabs button{background:#222;color:white}
-.tabs button.active{background:#a3e635;color:#111}
-.hidden{display:none!important}
-.avatar{
- width:65px;height:65px;border-radius:50%;
- background:#a3e635;color:#111;
- display:flex;align-items:center;
- justify-content:center;font-size:27px;
- font-weight:bold;
-}
-.stat{
- background:#202020;padding:15px;
- border-radius:12px;text-align:center;
-}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-footer{text-align:center;color:#777;padding:30px}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:22px 18px;background:#111;border-bottom:1px solid #b58b28}
+header h1{margin:0;color:#e6bd50;font-size:27px}
+header p{color:#aaa;margin:6px 0 0}
+main{padding:18px;max-width:650px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{color:#e6bd50}
+.card{background:#171717;border:1px solid #393020;border-radius:15px;padding:17px;margin:14px 0}
+button{background:#d5a936;color:#111;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin:5px;cursor:pointer}
+button.secondary{background:#292929;color:#e6bd50;border:1px solid #a78331}
+input{background:#222;color:white;border:1px solid #555;border-radius:8px;padding:11px;max-width:100%;margin:5px}
+.big{font-size:38px;color:#e6bd50;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #8c6b26;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+nav button{background:none;color:#aaa;padding:8px 4px;font-size:11px;margin:0}
+nav button.selected{color:#e6bd50}
+small{color:#aaa}
+li{margin:12px 0}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">FIT<span>ZONE</span></div>
- <button id="logout" class="hidden">Log out</button>
+<h1>FITZONE ✦</h1>
+<p>Your fitness journey starts here.</p>
 </header>
 
 <main>
 
-<!-- LOGIN -->
-<section id="authScreen" class="auth">
- <div class="card">
-  <h1>Welcome to <span class="green">FitZone</span></h1>
-  <p class="muted">Your fitness journey starts here.</p>
-
-  <div class="tabs">
-   <button id="loginTab" class="active">Login</button>
-   <button id="registerTab">Sign up</button>
-   <button id="forgotTab">Reset</button>
-  </div>
-
-  <form id="authForm">
-   <input id="username" placeholder="Your name" class="hidden">
-   <input id="email" type="email" placeholder="Email address" required>
-   <input id="password" type="password" placeholder="Password (6+ characters)" required>
-   <button id="submitButton" type="submit" style="width:100%">Login</button>
-  </form>
-  <p id="message" class="muted"></p>
- </div>
+<section id="home" class="page active">
+<h2>Welcome to FitZone!</h2>
+<div class="card">
+<h3>Your daily progress</h3>
+<p>🔥 Current streak: <strong id="streak">0</strong> days</p>
+<p>🏆 Workouts completed: <strong id="total">0</strong></p>
+<p>💧 Water check-ins: <strong id="waterCount">0</strong></p>
+</div>
+<div class="card">
+<h3>Today's reminder</h3>
+<p>Move at your own pace, take breaks and enjoy your journey!</p>
+</div>
 </section>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="hidden">
- <div class="card">
-  <div class="avatar" id="avatar">F</div>
-  <h1>Welcome, <span class="green" id="displayName">Athlete</span>!</h1>
-  <p class="muted">Every day is a new opportunity.</p>
- </div>
+<section id="food" class="page">
+<h2>🍎 Food & Hydration</h2>
+<div class="card">
+<h3>Meal inspiration</h3>
+<ul>
+<li>Breakfast: Oats, fruit and yoghurt</li>
+<li>Lunch: Chicken or beans with rice and vegetables</li>
+<li>Snack: Fruit, nuts or yoghurt</li>
+<li>Dinner: A balanced meal you enjoy</li>
+</ul>
+<p>Eat regularly and enjoy a variety of foods.</p>
+</div>
+<div class="card">
+<h3>💧 Water check-ins</h3>
+<p>Water check-ins today: <strong id="waterPage">0</strong></p>
+<button onclick="addWater()">+ Add a water check-in</button>
+<button class="secondary" onclick="resetWater()">Reset today</button>
+</div>
+</section>
 
- <div class="stats">
-  <div class="stat">
-   <h1 class="green" id="streak">0 🔥</h1>
-   <p>Day streak</p>
-  </div>
-  <div class="stat">
-   <h1 class="green" id="friendsCount">0</h1>
-   <p>Friends</p>
-  </div>
- </div>
+<section id="workouts" class="page">
+<h2>💪 Workouts</h2>
+<div class="card">
+<h3>Choose an activity</h3>
+<button onclick="completeWorkout('Stretching')">Gentle stretching</button>
+<button onclick="completeWorkout('Walking')">Walking</button>
+<button onclick="completeWorkout('Dance')">Dancing</button>
+<button onclick="completeWorkout('Rest')">Rest day</button>
+<p id="workoutMessage">Choose an activity to get started.</p>
+</div>
+<div class="card">
+<h3>⏱️ Workout timer</h3>
+<div class="big" id="timer">05:00</div>
+<input id="minutes" type="number" min="1" max="60" value="5" aria-label="Timer minutes">
+<button onclick="setTimer()">Set minutes</button>
+<br>
+<button onclick="startTimer()">Start</button>
+<button class="secondary" onclick="pauseTimer()">Pause</button>
+<button class="secondary" onclick="resetTimer()">Reset</button>
+<p id="timerMessage">Take breaks whenever you need them.</p>
+</div>
+</section>
 
- <div class="card">
-  <h2>🔥 Your daily progress</h2>
-  <p class="muted">Keep building healthy habits.</p>
-  <button id="checkin">Complete daily check-in</button>
-  <p id="checkinMessage" class="muted"></p>
- </div>
+<section id="music" class="page">
+<h2>🎵 Music Zone</h2>
+<div class="card">
+<h3>Your music space</h3>
+<p>Choose a music app and play your favourite songs while you enjoy your activity.</p>
+<button onclick="window.open('https://open.spotify.com/','_blank')">Open Spotify</button>
+<button class="secondary" onclick="window.open('https://music.youtube.com/','_blank')">Open YouTube Music</button>
+</div>
+</section>
 
- <div class="card">
-  <h2>👥 Friends</h2>
-  <p class="muted">Your friends and their progress will appear here.</p>
-  <p>Friend system coming next!</p>
- </div>
+<section id="friends" class="page">
+<h2>👥 Friends</h2>
+<div class="card">
+<h3>FitZone community</h3>
+<p>Stay connected, encourage each other and celebrate achievements.</p>
+<p><small>Friend connections are a demo for now. Online friend accounts are not connected yet.</small></p>
+</div>
+<div class="card">
+<h3>Positive messages</h3>
+<p>⭐ Keep going!</p>
+<p>💛 Every little step counts.</p>
+<p>🏆 Celebrate your progress!</p>
+</div>
+</section>
 
- <div class="card">
-  <h2>🏆 Challenges</h2>
-  <p class="muted">Take on challenges and celebrate your progress.</p>
-  <p>Challenges coming next!</p>
- </div>
-
- <div class="card">
-  <h2>🥇 Leaderboard</h2>
-  <p class="muted">See how your team is progressing.</p>
-  <p>Leaderboard coming next!</p>
- </div>
-
- <div class="card">
-  <h2>👤 Your profile</h2>
-  <p id="profileEmail" class="muted"></p>
-  <label for="profileName">Display name</label>
-  <input id="profileName" placeholder="Your name">
-  <button id="saveProfile">Save profile</button>
-  <p id="profileMessage" class="muted"></p>
- </div>
+<section id="profile" class="page">
+<h2>👤 My Profile</h2>
+<div class="card">
+<h3>Your profile</h3>
+<input id="username" placeholder="Enter your display name">
+<button onclick="saveName()">Save name</button>
+<p id="profileName">Welcome to FitZone!</p>
+</div>
+<div class="card">
+<h3>🏆 Your achievements</h3>
+<p>Workouts completed: <strong id="profileTotal">0</strong></p>
+<p>Current streak: <strong id="profileStreak">0</strong> days</p>
+</div>
 </section>
 
 </main>
 
-<footer>FITZONE © 2026</footer>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<nav>
+<button class="selected" onclick="showPage('home',this)">🏠<br>Home</button>
+<button onclick="showPage('food',this)">🍎<br>Food</button>
+<button onclick="showPage('workouts',this)">💪<br>Workouts</button>
+<button onclick="showPage('music',this)">🎵<br>Music</button>
+<button onclick="showPage('friends',this)">👥<br>Friends</button>
+<button onclick="showPage('profile',this)">👤<br>Profile</button>
+</nav>
 
 <script>
-// YOUR FIREBASE CONFIGURATION
-const firebaseConfig = {
- apiKey: "AIzaSyB8vdWmGqMCRufYsTRl1jCNNUpE2i66VFY",
- authDomain: "fitzone-8c60d.firebaseapp.com",
- projectId: "fitzone-8c60d",
- storageBucket: "fitzone-8c60d.firebasestorage.app",
- messagingSenderId: "1020871002765",
- appId: "1:1020871002765:web:2810a008a3192ef51630c4"
-};
+const today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem('fitzoneData')||'{}');
+data.workouts=data.workouts||[];
+data.waterDate=data.waterDate||today();
+data.water=data.waterDate===today()?(data.water||0):0;
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-let mode = "login";
-let currentUser = null;
-
-const $ = id => document.getElementById(id);
-
-function showMessage(message){
- $("message").textContent = message;
+function save(){localStorage.setItem('fitzoneData',JSON.stringify(data));update()}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
 }
-
-function setMode(newMode){
- mode = newMode;
- $("username").classList.toggle("hidden",mode !== "register");
- $("password").classList.toggle("hidden",mode === "reset");
- $("submitButton").textContent =
-  mode === "login" ? "Login" :
-  mode === "register" ? "Create account" : "Send reset email";
- $("loginTab").classList.toggle("active",mode==="login");
- $("registerTab").classList.toggle("active",mode==="register");
- $("forgotTab").classList.toggle("active",mode==="reset");
- showMessage("");
+function streak(){
+ let days=[...new Set(data.workouts.map(w=>w.date))].sort().reverse();
+ if(!days.length)return 0;
+ let count=0,d=new Date(today());
+ if(days[0]!==today())d.setDate(d.getDate()-1);
+ for(let day of days){
+  if(day===d.toISOString().slice(0,10)){count++;d.setDate(d.getDate()-1)}
+  else break;
+ }
+ return count;
 }
-
-$("loginTab").onclick=()=>setMode("login");
-$("registerTab").onclick=()=>setMode("register");
-$("forgotTab").onclick=()=>setMode("reset");
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- const password=$("password").value;
- const name=$("username").value.trim();
-
- try{
-  if(mode==="register"){
-   if(!name){showMessage("Enter your name.");return;}
-   if(password.length<6){
-    showMessage("Password must be at least 6 characters.");return;
-   }
-   const result=await auth.createUserWithEmailAndPassword(email,password);
-   await db.collection("users").doc(result.user.uid).set({
-    name:name,
-    email:email,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-  }
-  else if(mode==="login"){
-   await auth.signInWithEmailAndPassword(email,password);
-  }
-  else{
-   await auth.sendPasswordResetEmail(email);
-   showMessage("Password reset email sent!");
-  }
- }catch(error){
-  showMessage(error.message);
- }
-});
-
-auth.onAuthStateChanged(async user=>{
- currentUser=user;
- if(user){
-  $("authScreen").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("logout").classList.remove("hidden");
-  $("profileEmail").textContent=user.email;
-  try{
-   const doc=await db.collection("users").doc(user.uid).get();
-   const data=doc.data()||{};
-   const name=data.name||user.email.split("@")[0];
-   $("displayName").textContent=name;
-   $("avatar").textContent=name.charAt(0).toUpperCase();
-   $("profileName").value=name;
-  }catch(error){
-   $("displayName").textContent=user.email.split("@")[0];
-  }
- }else{
-  $("authScreen").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("logout").classList.add("hidden");
- }
-});
-
-$("logout").onclick=()=>auth.signOut();
-
-$("saveProfile").onclick=async()=>{
- if(!currentUser)return;
- const name=$("profileName").value.trim();
- if(!name){$("profileMessage").textContent="Enter a name.";return;}
- try{
-  await db.collection("users").doc(currentUser.uid).set(
-   {name:name},{merge:true}
-  );
-  $("displayName").textContent=name;
-  $("avatar").textContent=name.charAt(0).toUpperCase();
-  $("profileMessage").textContent="Profile saved!";
- }catch(error){
-  $("profileMessage").textContent=error.message;
- }
-};
-
-// Daily check-in display
-$("checkin").onclick=()=>{
- const today=new Date().toLocaleDateString();
- const key="fitzone_checkin_"+currentUser.uid;
- if(localStorage.getItem(key)===today){
-  $("checkinMessage").textContent="You've already checked in today!";
- }else{
-  localStorage.setItem(key,today);
-  $("checkinMessage").textContent="Great work! Daily check-in complete! 🔥";
- }
-};
+function completeWorkout(name){
+ if(name!=='Rest')data.workouts.push({name,date:today()});
+ save();
+ document.getElementById('workoutMessage').textContent=name==='Rest'?'Enjoy your rest day! 💛':name+' added to your activity!';
+}
+function addWater(){
+ if(data.waterDate!==today()){data.waterDate=today();data.water=0}
+ data.water++;save();
+}
+function resetWater(){data.water=0;data.waterDate=today();save()}
+function saveName(){
+ data.name=document.getElementById('username').value.trim();
+ save();
+}
+function update(){
+ let s=streak(),t=data.workouts.length;
+ document.getElementById('streak').textContent=s;
+ document.getElementById('total').textContent=t;
+ document.getElementById('waterCount').textContent=data.water;
+ document.getElementById('waterPage').textContent=data.water;
+ document.getElementById('profileTotal').textContent=t;
+ document.getElementById('profileStreak').textContent=s;
+ document.getElementById('profileName').textContent=data.name?'Welcome, '+data.name+'!':'Welcome to FitZone!';
+ document.getElementById('username').value=data.name||'';
+}
+let remaining=300,interval=null;
+function displayTimer(){
+ let m=Math.floor(remaining/60),s=remaining%60;
+ document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function setTimer(){
+ pauseTimer();
+ let n=Math.max(1,Math.min(60,Number(document.getElementById('minutes').value)||5));
+ remaining=n*60;displayTimer();
+}
+function startTimer(){
+ if(interval!==null)return;
+ document.getElementById('timerMessage').textContent='Timer running. Take a break whenever you need one.';
+ interval=setInterval(()=>{
+  if(remaining>0){remaining--;displayTimer()}
+  else{pauseTimer();document.getElementById('timerMessage').textContent='Timer finished! Great job!'}
+ },1000);
+}
+function pauseTimer(){
+ if(interval!==null){clearInterval(interval);interval=null}
+}
+function resetTimer(){
+ pauseTimer();remaining=300;displayTimer();
+ document.getElementById('timerMessage').textContent='Timer reset.';
+}
+update();
+displayTimer();
 </script>
-
 </body>
 </html>
-
