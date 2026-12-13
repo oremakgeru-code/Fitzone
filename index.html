@@ -1,1 +1,289 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#111;
+ border-bottom:1px solid #292929;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#a3e635}
+button{
+ background:#a3e635;color:#111;
+ border:0;padding:13px 18px;
+ border-radius:10px;font-weight:bold;
+ cursor:pointer;
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;border:1px solid #333;
+ background:#191919;color:white;
+}
+main{max-width:850px;margin:auto;padding:20px}
+.card{
+ background:#151515;border:1px solid #292929;
+ border-radius:15px;padding:20px;margin:15px 0;
+}
+h1{font-size:32px}
+h2{font-size:20px}
+.muted{color:#999}
+.green{color:#a3e635}
+.auth{max-width:420px;margin:50px auto}
+.tabs{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;margin:15px 0;
+}
+.tabs button{background:#222;color:white}
+.tabs button.active{background:#a3e635;color:#111}
+.hidden{display:none!important}
+.avatar{
+ width:65px;height:65px;border-radius:50%;
+ background:#a3e635;color:#111;
+ display:flex;align-items:center;
+ justify-content:center;font-size:27px;
+ font-weight:bold;
+}
+.stat{
+ background:#202020;padding:15px;
+ border-radius:12px;text-align:center;
+}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">FIT<span>ZONE</span></div>
+ <button id="logout" class="hidden">Log out</button>
+</header>
+
+<main>
+
+<!-- LOGIN -->
+<section id="authScreen" class="auth">
+ <div class="card">
+  <h1>Welcome to <span class="green">FitZone</span></h1>
+  <p class="muted">Your fitness journey starts here.</p>
+
+  <div class="tabs">
+   <button id="loginTab" class="active">Login</button>
+   <button id="registerTab">Sign up</button>
+   <button id="forgotTab">Reset</button>
+  </div>
+
+  <form id="authForm">
+   <input id="username" placeholder="Your name" class="hidden">
+   <input id="email" type="email" placeholder="Email address" required>
+   <input id="password" type="password" placeholder="Password (6+ characters)" required>
+   <button id="submitButton" type="submit" style="width:100%">Login</button>
+  </form>
+  <p id="message" class="muted"></p>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+ <div class="card">
+  <div class="avatar" id="avatar">F</div>
+  <h1>Welcome, <span class="green" id="displayName">Athlete</span>!</h1>
+  <p class="muted">Every day is a new opportunity.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <h1 class="green" id="streak">0 🔥</h1>
+   <p>Day streak</p>
+  </div>
+  <div class="stat">
+   <h1 class="green" id="friendsCount">0</h1>
+   <p>Friends</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>🔥 Your daily progress</h2>
+  <p class="muted">Keep building healthy habits.</p>
+  <button id="checkin">Complete daily check-in</button>
+  <p id="checkinMessage" class="muted"></p>
+ </div>
+
+ <div class="card">
+  <h2>👥 Friends</h2>
+  <p class="muted">Your friends and their progress will appear here.</p>
+  <p>Friend system coming next!</p>
+ </div>
+
+ <div class="card">
+  <h2>🏆 Challenges</h2>
+  <p class="muted">Take on challenges and celebrate your progress.</p>
+  <p>Challenges coming next!</p>
+ </div>
+
+ <div class="card">
+  <h2>🥇 Leaderboard</h2>
+  <p class="muted">See how your team is progressing.</p>
+  <p>Leaderboard coming next!</p>
+ </div>
+
+ <div class="card">
+  <h2>👤 Your profile</h2>
+  <p id="profileEmail" class="muted"></p>
+  <label for="profileName">Display name</label>
+  <input id="profileName" placeholder="Your name">
+  <button id="saveProfile">Save profile</button>
+  <p id="profileMessage" class="muted"></p>
+ </div>
+</section>
+
+</main>
+
+<footer>FITZONE © 2026</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+// YOUR FIREBASE CONFIGURATION
+const firebaseConfig = {
+ apiKey: "AIzaSyB8vdWmGqMCRufYsTRl1jCNNUpE2i66VFY",
+ authDomain: "fitzone-8c60d.firebaseapp.com",
+ projectId: "fitzone-8c60d",
+ storageBucket: "fitzone-8c60d.firebasestorage.app",
+ messagingSenderId: "1020871002765",
+ appId: "1:1020871002765:web:2810a008a3192ef51630c4"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let mode = "login";
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message){
+ $("message").textContent = message;
+}
+
+function setMode(newMode){
+ mode = newMode;
+ $("username").classList.toggle("hidden",mode !== "register");
+ $("password").classList.toggle("hidden",mode === "reset");
+ $("submitButton").textContent =
+  mode === "login" ? "Login" :
+  mode === "register" ? "Create account" : "Send reset email";
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("registerTab").classList.toggle("active",mode==="register");
+ $("forgotTab").classList.toggle("active",mode==="reset");
+ showMessage("");
+}
+
+$("loginTab").onclick=()=>setMode("login");
+$("registerTab").onclick=()=>setMode("register");
+$("forgotTab").onclick=()=>setMode("reset");
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const name=$("username").value.trim();
+
+ try{
+  if(mode==="register"){
+   if(!name){showMessage("Enter your name.");return;}
+   if(password.length<6){
+    showMessage("Password must be at least 6 characters.");return;
+   }
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+   await db.collection("users").doc(result.user.uid).set({
+    name:name,
+    email:email,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  }
+  else if(mode==="login"){
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+  else{
+   await auth.sendPasswordResetEmail(email);
+   showMessage("Password reset email sent!");
+  }
+ }catch(error){
+  showMessage(error.message);
+ }
+});
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(user){
+  $("authScreen").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  $("profileEmail").textContent=user.email;
+  try{
+   const doc=await db.collection("users").doc(user.uid).get();
+   const data=doc.data()||{};
+   const name=data.name||user.email.split("@")[0];
+   $("displayName").textContent=name;
+   $("avatar").textContent=name.charAt(0).toUpperCase();
+   $("profileName").value=name;
+  }catch(error){
+   $("displayName").textContent=user.email.split("@")[0];
+  }
+ }else{
+  $("authScreen").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("logout").classList.add("hidden");
+ }
+});
+
+$("logout").onclick=()=>auth.signOut();
+
+$("saveProfile").onclick=async()=>{
+ if(!currentUser)return;
+ const name=$("profileName").value.trim();
+ if(!name){$("profileMessage").textContent="Enter a name.";return;}
+ try{
+  await db.collection("users").doc(currentUser.uid).set(
+   {name:name},{merge:true}
+  );
+  $("displayName").textContent=name;
+  $("avatar").textContent=name.charAt(0).toUpperCase();
+  $("profileMessage").textContent="Profile saved!";
+ }catch(error){
+  $("profileMessage").textContent=error.message;
+ }
+};
+
+// Daily check-in display
+$("checkin").onclick=()=>{
+ const today=new Date().toLocaleDateString();
+ const key="fitzone_checkin_"+currentUser.uid;
+ if(localStorage.getItem(key)===today){
+  $("checkinMessage").textContent="You've already checked in today!";
+ }else{
+  localStorage.setItem(key,today);
+  $("checkinMessage").textContent="Great work! Daily check-in complete! 🔥";
+ }
+};
+</script>
+
+</body>
+</html>
+
