@@ -1,0 +1,12 @@
+{
+  "id": "/Fitzone/",
+  "name": "FitZone",
+  "short_name": "FitZone",
+  "description": "Train, eat well, track progress and connect with friends.",
+  "start_url": "/Fitzone/",
+  "scope": "/Fitzone/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#D4AF37"
+}
