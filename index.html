@@ -1,553 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#D4AF37">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>FITZONE | Train • Eat • Connect</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#D4AF37;--bg:#090909;--panel:#171717;--muted:#aaa}
-body{background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:#111;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #55451a;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:2px}
-header small{color:#aaa}
-main{max-width:900px;margin:auto;padding:14px}
-h2{color:var(--gold);margin:20px 0 12px}
-h3{margin-bottom:8px}
-p{color:#bbb;line-height:1.5}
-button{background:var(--gold);color:#111;border:0;padding:12px 15px;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px}
-button.secondary{background:#292929;color:white;border:1px solid #555}
-button:disabled{opacity:.5}
-input,textarea{width:100%;padding:13px;background:#222;border:1px solid #444;border-radius:10px;color:white;margin:7px 0;font-size:15px}
-textarea{min-height:75px}
-.card{background:var(--panel);padding:17px;border-radius:16px;margin:12px 0;border:1px solid #292929}
-.hero{background:linear-gradient(135deg,#302508,#111 65%);border:1px solid #80651b;padding:25px;border-radius:20px;margin:12px 0}
-.hero h1{font-size:30px;color:var(--gold);margin-bottom:10px}
-.muted{font-size:13px;color:#aaa}
-.page{display:none}
-.page.active{display:block}
-.stat{display:inline-block;background:#252525;padding:13px;border-radius:12px;margin:4px;min-width:85px}
-.stat strong{display:block;color:var(--gold);font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.work{background:#202020;border-radius:14px;overflow:hidden;border:1px solid #333}
-.work img{width:100%;height:115px;object-fit:cover}
-.workIn{padding:10px}
-.workIn h3{font-size:14px}
-.workIn p{font-size:12px;margin:5px 0}
-.tag{font-size:10px;color:var(--gold);font-weight:bold}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
-.tabs button{white-space:nowrap;background:#292929;color:white}
-.tabs button.active{background:var(--gold);color:#111}
-.bundles{display:grid;gap:12px}
-.bundle{background:#202020;border:1px solid #444;border-radius:17px;padding:17px;text-align:center}
-.bundle.pop{border:2px solid var(--gold)}
-.bundle h3{color:var(--gold)}
-.price{font-size:30px;font-weight:900;margin:10px}
-.bundle ul{text-align:left;list-style:none;font-size:13px;line-height:2}
-.timer{font-size:55px;color:var(--gold);text-align:center;padding:15px}
-.progress{height:9px;background:#333;border-radius:20px;overflow:hidden}
-.progress span{display:block;background:var(--gold);height:100%;width:0}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #55451a;display:flex;justify-content:space-around;padding:9px 2px;z-index:20}
-nav button{background:transparent;color:#aaa;font-size:11px;padding:7px 3px;margin:0}
-nav button.active{color:var(--gold)}
-nav span{display:block;font-size:19px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:12px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#f6f6f6;color:#111;font-family:'Segoe UI',Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font:inherit}
+header{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:#FFD700}
+header button{background:#FFD700;color:#000;padding:9px 14px;border-radius:20px;font-weight:900}
+.hero{position:relative;height:360px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.heroText{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.heroText h1{font-size:36px;line-height:1}.heroText h1 span{color:#FFD700}
+.heroText p{color:#ddd;margin:10px 0;font-size:14px}
+.heroText button{background:#FFD700;color:#000;padding:13px 20px;border-radius:30px;font-weight:900;width:200px}
+.wrap{max-width:900px;margin:auto;padding:14px 14px 100px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:8px}.muted{color:#666;font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:#eee;padding:10px 14px;border-radius:20px}.tabs button.active{background:#111;color:#FFD700;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.work{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07);cursor:pointer}
+.work img{width:100%;height:130px;object-fit:cover;display:block}
+.workIn{padding:12px}.workIn h3{font-size:15px}.workIn p{font-size:12px;color:#666;margin:6px 0}
+.tag{font-size:11px;font-weight:900;color:#b8860b}
+.primary{background:#111;color:#FFD700;padding:12px;border-radius:12px;font-weight:900;width:100%}
+.primary.gold{background:#FFD700;color:#000}
+.bundles{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:650px){.bundles{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+.bundle{border:2px solid #eee;border-radius:20px;padding:18px;text-align:center;position:relative;background:#fff}
+.bundle.pop{border-color:#FFD700;background:#111;color:#fff;transform:scale(1.02)}
+.bundle.pop .muted{color:#ccc}
+.bundle h3{font-size:18px}.price{font-size:32px;font-weight:900;margin:10px 0}.price small{font-size:14px;color:#888}
+.bundle ul{list-style:none;text-align:left;font-size:13px;line-height:2;margin:10px 0}
+.bundle ul li:before{content:"✅ "}
+.badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#FFD700;color:#000;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.people img{width:100%;height:90px;object-fit:cover;border-radius:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:none;align-items:center;justify-content:center;padding:14px}
 .modal.open{display:flex}
-.modalBox{background:#171717;border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:15px}
-.modalBox img{width:100%;height:170px;object-fit:cover;border-radius:12px}
-.videoBox{position:relative;padding-top:56.25%;margin:12px 0}
-.videoBox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
-a{color:var(--gold)}
-footer{text-align:center;color:#666;padding:25px;font-size:12px}
-@media(min-width:650px){
-.grid{grid-template-columns:repeat(3,1fr)}
-.bundles{grid-template-columns:repeat(3,1fr)}
-}
+.modalBox{background:#fff;width:100%;max-width:600px;border-radius:20px;overflow:hidden;max-height:92vh;overflow-y:auto}
+.modalBox img{width:100%;height:200px;object-fit:cover}
+.modalIn{padding:18px}
+.videoBox{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin:12px 0}
+.videoBox iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.timerBig{font-size:60px;font-weight:900;text-align:center;margin:10px 0}
+.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#FFD700;width:0%}
+.row{display:flex;gap:8px}.row>*{flex:1}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:7px 0}
+.chip{display:inline-block;background:#eee;padding:6px 10px;border-radius:20px;font-size:11px;margin:2px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px;z-index:20}
+.bottom button{background:none;font-size:11px;color:#888}.bottom button.active{color:#111;font-weight:900}.bottom span{display:block;font-size:20px}
 </style>
 </head>
-
 <body>
+<header><div class="logo">FIT<span>ZONE</span></div><button onclick="document.getElementById('bundles').scrollIntoView({behavior:'smooth'})">View Bundles 🔥</button></header>
 
-<header>
- <div>
-  <div class="logo">FITZONE</div>
-  <small>TRAIN • EAT • CONNECT</small>
- </div>
- <button onclick="showPage('profile')">PROFILE</button>
-</header>
-
-<main>
-
-<section id="home" class="page active">
- <div class="hero">
-  <h1>TRAIN HARD. LIVE STRONG.</h1>
-  <p>Your fitness journey starts here. Workouts, food, water, music and community in one place.</p>
-  <button onclick="showPage('workouts')">START WORKOUT →</button>
- </div>
-
- <div class="card">
-  <h3>YOUR PROGRESS</h3>
-  <div class="stat"><strong id="xp">0</strong>XP</div>
-  <div class="stat"><strong id="streak">0</strong>Streak</div>
-  <div class="stat"><strong id="sessions">0</strong>Sessions</div>
-  <div class="stat"><strong id="level">1</strong>Level</div>
- </div>
-
- <div class="card">
-  <h3>QUICK ACCESS</h3>
-  <button onclick="showPage('workouts')">🏋️ Workouts</button>
-  <button onclick="showPage('food')">🍎 Food</button>
-  <button onclick="showPage('music')">🎵 Music</button>
-  <button onclick="showPage('progress')">🏆 Progress</button>
-  <button onclick="showPage('bundles')">💳 Bundles</button>
- </div>
-
- <div class="card">
-  <h3>🔥 DAILY MISSION</h3>
-  <p>Enjoy a movement break or a gentle stretch today.</p>
-  <button onclick="completeChallenge()">CLAIM +10 XP</button>
-  <p id="challengeStatus" class="muted"></p>
- </div>
-
- <div class="card">
-  <h3>🎮 FITZONE SEAS</h3>
-  <p>Fitness and gaming together.</p>
-  <button onclick="location.href='game.html'">PLAY FITZONE SEAS →</button>
- </div>
-</section>
-
-<section id="workouts" class="page">
- <h2>WORKOUT ZONE 🎥</h2>
- <p>Choose an activity and follow the video at a comfortable pace.</p>
- <div class="tabs" id="cats">
-  <button class="active" data-c="All">All</button>
-  <button data-c="Upper body">Upper body</button>
-  <button data-c="Lower body">Lower body</button>
-  <button data-c="Core">Core</button>
-  <button data-c="Cardio">Cardio</button>
-  <button data-c="Stretching">Stretching</button>
- </div>
- <div class="grid" id="workoutList"></div>
- <div class="card">
-  <h3>WORKOUT TIMER</h3>
-  <div class="timer" id="timer">00:30</div>
-  <div class="progress"><span id="bar"></span></div>
-  <input id="timerInput" type="number" min="1" max="600" value="30">
-  <button onclick="startTimer()">START</button>
-  <button class="secondary" onclick="pauseTimer()">PAUSE</button>
-  <button class="secondary" onclick="resetTimer()">RESET</button>
- </div>
-</section>
-
-<section id="bundles" class="page">
- <h2>CHOOSE YOUR BUNDLE 💳</h2>
- <p>Start free. Upgrade whenever you're ready.</p>
- <div class="bundles">
-  <div class="bundle">
-   <h3>🆓 FREE</h3>
-   <div class="price">R0</div>
-   <ul>
-    <li>✓ 10 Workouts</li>
-    <li>✓ Workout Timer</li>
-    <li>✓ Water Tracker</li>
-    <li>✓ Basic Progress</li>
-   </ul>
-   <button onclick="pickBundle('FREE - R0')">SELECT FREE</button>
-  </div>
-  <div class="bundle pop">
-   <h3>⚡ STANDARD</h3>
-   <div class="price">R99</div>
-   <ul>
-    <li>✓ 30+ Workouts</li>
-    <li>✓ Food Journal</li>
-    <li>✓ Music Playlists</li>
-    <li>✓ Friends & Challenges</li>
-   </ul>
-   <button onclick="pickBundle('STANDARD - R99')">SELECT STANDARD</button>
-  </div>
-  <div class="bundle">
-   <h3>👑 PREMIUM</h3>
-   <div class="price">R199</div>
-   <ul>
-    <li>✓ Everything in Standard</li>
-    <li>✓ Custom Workout Plan</li>
-    <li>✓ Custom Meal Plan</li>
-    <li>✓ Priority Support</li>
-   </ul>
-   <button onclick="pickBundle('PREMIUM - R199')">SELECT PREMIUM</button>
-  </div>
- </div>
- <div class="card">
-  <p>Your selected bundle:</p>
-  <h3 id="myBundle">FREE</h3>
-  <p class="muted">Selecting a bundle does not charge you. Payment integration is not enabled yet.</p>
- </div>
-</section>
-
-<section id="food" class="page">
- <h2>FOOD JOURNAL 🍎</h2>
- <p>Record meals and snacks. Food helps fuel everyday life.</p>
- <div class="card">
-  <input id="meal" placeholder="What did you eat?">
-  <input id="mealType" placeholder="Breakfast, lunch, dinner or snack">
-  <textarea id="mealNote" placeholder="Your notes"></textarea>
-  <button onclick="addMeal()">SAVE MEAL</button>
- </div>
- <div id="mealList"></div>
- <div class="card">
-  <h3>💧 WATER TRACKER</h3>
-  <p id="waterCount">Glasses recorded: 0</p>
-  <button onclick="addWater()">+ ADD GLASS</button>
-  <button class="secondary" onclick="resetWater()">RESET</button>
- </div>
-</section>
-
-<section id="music" class="page">
- <h2>FITZONE MUSIC 🎵</h2>
- <div id="musicList"></div>
-</section>
-
-<section id="friends" class="page">
- <h2>FITZONE COMMUNITY</h2>
- <div class="card">
-  <h3>FRIEND ZONE</h3>
-  <p>Friends and challenges are coming soon.</p>
-  <p>Keep encouraging each other!</p>
- </div>
- <div class="card">
-  <button onclick="shareSite()">SHARE FITZONE</button>
- </div>
-</section>
-
-<section id="progress" class="page">
- <h2>YOUR PROGRESS 🏆</h2>
- <div class="card">
-  <div class="stat"><strong id="progressXP">0</strong>XP</div>
-  <div class="stat"><strong id="progressSessions">0</strong>Sessions</div>
-  <div class="stat"><strong id="progressStreak">0</strong>Streak</div>
-  <div class="stat"><strong id="progressLevel">1</strong>Level</div>
- </div>
- <div class="card">
-  <h3>ACHIEVEMENTS</h3>
-  <p id="achievements">Your first activity achievement is waiting!</p>
- </div>
- <div class="card">
-  <h3>WORKOUT HISTORY</h3>
-  <div id="history"></div>
- </div>
-</section>
-
-<section id="profile" class="page">
- <h2>MY PROFILE</h2>
- <div class="card">
-  <h3>ACCOUNT</h3>
-  <p id="authStatus">Not signed in.</p>
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
-  <button onclick="signup()">CREATE ACCOUNT</button>
-  <button onclick="login()">LOGIN</button>
-  <button class="secondary" onclick="logout()">LOGOUT</button>
- </div>
- <div class="card">
-  <h3>MY PROFILE</h3>
-  <input id="username" placeholder="Your display name">
-  <button onclick="saveProfile()">SAVE PROFILE</button>
-  <p id="profileName">FitZone Member</p>
- </div>
- <div class="card">
-  <p>Cloud saving: <strong id="cloudStatus">Waiting for login</strong></p>
- </div>
-</section>
-
-</main>
-
-<nav>
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
- <button onclick="showPage('workouts',this)"><span>💪</span>Workout</button>
- <button onclick="showPage('food',this)"><span>🍎</span>Food</button>
- <button onclick="showPage('music',this)"><span>♫</span>Music</button>
- <button onclick="showPage('friends',this)"><span>♡</span>Friends</button>
- <button onclick="showPage('profile',this)"><span>☻</span>Profile</button>
-</nav>
-
-<div class="modal" id="modal">
- <div class="modalBox">
-  <img id="mImg" src="" alt="Workout">
-  <h2 id="mTitle"></h2>
-  <p id="mDesc"></p>
-  <div class="videoBox">
-   <iframe id="mVideo" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  </div>
-  <div class="timer" id="workTimer">00:30</div>
-  <div class="progress"><span id="workBar"></span></div>
-  <br>
-  <button onclick="startWorkTimer()">START</button>
-  <button class="secondary" onclick="pauseWorkTimer()">PAUSE</button>
-  <button class="secondary" onclick="resetWorkTimer()">RESET</button>
-  <br><br>
-  <button onclick="finishWorkout()">FINISH +20 XP</button>
-  <button class="secondary" onclick="closeModal()">CLOSE</button>
- </div>
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1000&q=80" alt="Gym">
+<div class="heroText"><p>⭐ 4.9 • 10,000+ People Training</p><h1>Train Hard.<br><span>Live Strong.</span></h1><p>Workouts with real videos • Food • Water • AI Coach • All in one app.</p><button onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})">Start Workout →</button></div>
 </div>
 
-<footer>FITZONE © 2026 • TRAIN • EAT • CONNECT</footer>
+<div class="wrap">
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div class="card"><h2>Real people. Real results. 💪</h2><p class="muted">Join thousands in South Africa getting fit with FitZone.</p>
+<div class="people">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80">
+<img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=400&q=80">
+<img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80">
+<img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80">
+</div>
+<p class="muted" style="margin-top:10px">🔥 <b>Thabo</b> lost 12kg in 2 months • <b>Naledi</b> gained muscle • <b>Sipho</b> 45-day streak</p>
+</div>
+
+<div class="card" id="bundles"><h2>Choose Your Bundle 💳</h2><p class="muted">Start FREE. Upgrade anytime. Cancel anytime.</p><br>
+<div class="bundles">
+<div class="bundle"><h3>🆓 FREE</h3><div class="price">R0 <small>/ forever</small></div><p class="muted">Perfect to start</p><ul><li>10 Workouts</li><li>Workout Timer</li><li>Water Tracker</li><li>1 AI Coach chat / day</li><li>Basic Progress</li></ul><button class="primary" onclick="pickBundle('FREE - R0')">Start FREE →</button></div>
+<div class="bundle pop"><span class="badge">MOST POPULAR 🔥</span><h3>⚡ STANDARD</h3><div class="price">R99 <small>/ month</small></div><p class="muted">Most people choose this</p><ul><li>ALL 30+ Workouts + Videos</li><li>Full AI Coach - Unlimited</li><li>Food + Meal Plans</li><li>Music Playlists</li><li>Friends + Challenges</li><li>No Ads</li></ul><button class="primary gold" onclick="pickBundle('STANDARD - R99')">Get Standard →</button></div>
+<div class="bundle"><h3>👑 PREMIUM</h3><div class="price">R199 <small>/ month</small></div><p class="muted">For serious results</p><ul><li>Everything in Standard</li><li>Personal Coach (1-on-1)</li><li>Custom Meal Plan</li><li>Custom Workout Plan</li><li>Game + Rewards</li><li>Priority Support</li></ul><button class="primary" onclick="pickBundle('PREMIUM - R199')">Get Premium →</button></div>
+</div>
+<p class="muted" style="margin-top:10px;text-align:center">Your bundle: <b id="myBundle" style="color:#b8860b">FREE</b> • Pay with Card / EFT / SnapScan - coming soon</p>
+</div>
+
+<div class="card" id="workouts"><h2>Workouts with Videos 🎥</h2><p class="muted">Tap any workout — video + timer opens. Follow the video!</p>
+<div class="tabs" id="cats"><button class="active" data-c="All">All</button><button data-c="Upper body">Upper body</button><button data-c="Lower body">Lower body</button><button data-c="Core">Core</button><button data-c="Cardio">Cardio</button><button data-c="Stretching">Stretching</button></div>
+<div class="grid" id="list"></div>
+</div>
+
+<div class="card"><h2>🔥 Today's Mission</h2><p class="muted">1 Workout + 1000ml Water = +100 XP</p><br><div class="row"><button class="primary gold" onclick="addXP(100,'Daily Mission')">Claim +100 XP</button><button class="primary" onclick="document.getElementById('bundles').scrollIntoView({behavior:'smooth'})">Upgrade</button></div><p class="muted" style="margin-top:10px">Your XP: <b id="xp">0</b> • Workouts: <b id="wcount">0</b> • Level: <b id="lvl">1</b></p></div>
+
+<div class="card"><h2>🎮 Also Play FITZONE SEAS</h2><p class="muted">Game + fitness together.</p><br><button class="primary gold" onclick="location.href='game.html'">PLAY GAME →</button></div>
+</div>
+
+<!-- VIDEO + TIMER MODAL -->
+<div class="modal" id="modal"><div class="modalBox">
+<img id="mImg" src="">
+<div class="modalIn">
+<h2 id="mTitle">Workout</h2><p class="muted" id="mDesc"></p>
+<div class="videoBox"><iframe id="mVideo" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<p style="text-align:center;font-size:12px;color:#888">🎥 Watch the video and follow along!</p>
+<div class="timerBig" id="timer">00:30</div><div class="progress"><span id="bar"></span></div><br>
+<div class="row"><button class="primary gold" id="startBtn">▶ Start Timer</button><button class="primary" id="pauseBtn">⏸ Pause</button><button class="primary" id="resetBtn">↺ Reset</button></div><br>
+<button class="primary" onclick="finishWorkout()">✅ Finish Workout +20 XP</button><br><br>
+<button onclick="closeModal()" style="width:100%;padding:12px;border-radius:12px;background:#eee;font-weight:900">Close ✕</button>
+</div></div></div>
+
+<div class="bottom"><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button><button onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})"><span>💪</span>Workouts</button><button onclick="document.getElementById('bundles').scrollIntoView({behavior:'smooth'})"><span>💳</span>Bundles</button><button onclick="location.href='game.html'"><span>🎮</span>Game</button></div>
 
 <script>
-// EXISTING FITZONE FIREBASE CONFIGURATION
-const firebaseConfig={
- apiKey:"AIzaSyB8vdWmGqMCRufYsTRl1jCNNUpE2i66VFY",
- authDomain:"fitzone-8c60d.firebaseapp.com",
- projectId:"fitzone-8c60d",
- storageBucket:"fitzone-8c60d.firebasestorage.app",
- messagingSenderId:"1020871002765",
- appId:"1:1020871002765:web:2810a008a3192ef51630c4"
-};
-
-let auth,db,currentUser=null,data=null;
-let saving=false;
-let timer=null,workTimer=null;
-let remaining=30,workRemaining=30,workTotal=30;
-let currentWorkout=null;
-
-const defaultData={
- xp:0,
- sessions:0,
- streak:0,
- lastActivity:"",
- meals:[],
- water:0,
- challengeDate:"",
- bundle:"FREE",
- displayName:"",
- history:[]
-};
-
-function freshData(){
- return JSON.parse(JSON.stringify(defaultData));
-}
-
-try{
- if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
- auth=firebase.auth();
- db=firebase.firestore();
-
- auth.onAuthStateChanged(async user=>{
-  currentUser=user;
-  if(user){
-   document.getElementById("authStatus").textContent="Signed in as "+user.email;
-   await loadCloudData();
-  }else{
-   data=null;
-   document.getElementById("authStatus").textContent="Not signed in.";
-   document.getElementById("cloudStatus").textContent="Waiting for login";
-   updateUI();
-  }
- });
-}catch(e){
- console.error(e);
- document.getElementById("cloudStatus").textContent="Firebase connection error";
-}
-
-function requireLogin(){
- if(!currentUser||!data){
-  alert("Please create an account or log in first.");
-  showPage("profile");
-  return false;
- }
- return true;
-}
-
-// LOAD EACH USER'S OWN FIRESTORE DOCUMENT
-async function loadCloudData(){
- try{
-  document.getElementById("cloudStatus").textContent="Loading cloud data...";
-  const ref=db.collection("users").doc(currentUser.uid);
-  const snap=await ref.get();
-
-  if(snap.exists){
-   data={...freshData(),...snap.data()};
-  }else{
-   // One-time migration of the old local progress, if available.
-   const old=JSON.parse(localStorage.getItem("fitzoneData")||"null");
-   data={...freshData(),...(old||{})};
-
-   const oldBundle=localStorage.getItem("fz_bundle");
-   if(oldBundle)data.bundle=oldBundle;
-
-   const oldXP=Number(localStorage.getItem("fz_xp"));
-   const oldSessions=Number(localStorage.getItem("fz_wc"));
-
-   if(oldXP)data.xp=oldXP;
-   if(oldSessions)data.sessions=oldSessions;
-
-   data.displayName=localStorage.getItem("fitzoneName")||"";
-   await ref.set({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  }
-
-  document.getElementById("cloudStatus").textContent="Connected ✓";
-  document.getElementById("username").value=data.displayName||"";
-  document.getElementById("profileName").textContent=data.displayName||"FitZone Member";
-  updateUI();
- }catch(e){
-  console.error(e);
-  document.getElementById("cloudStatus").textContent="Cloud loading failed";
-  alert("Could not load your cloud data: "+e.message);
- }
-}
-
-// SAVE TO FIRESTORE
-async function save(){
- if(!requireLogin())return;
- if(saving)return;
-
- saving=true;
- document.getElementById("cloudStatus").textContent="Saving...";
-
- try{
-  await db.collection("users").doc(currentUser.uid).set({
-   ...data,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-
-  document.getElementById("cloudStatus").textContent="Saved to Firebase ✓";
- }catch(e){
-  console.error(e);
-  document.getElementById("cloudStatus").textContent="Save failed";
-  alert("Firebase save error: "+e.message);
- }finally{
-  saving=false;
- }
-}
-
-function updateUI(){
- if(!data)return;
- const xp=data.xp||0;
- const sessions=data.sessions||0;
- const streak=data.streak||0;
- const level=Math.floor(xp/500)+1;
-
- ["xp","progressXP"].forEach(id=>document.getElementById(id).textContent=xp);
- ["sessions","progressSessions"].forEach(id=>document.getElementById(id).textContent=sessions);
- ["streak","progressStreak"].forEach(id=>document.getElementById(id).textContent=streak);
- ["level","progressLevel"].forEach(id=>document.getElementById(id).textContent=level);
-
- document.getElementById("waterCount").textContent="Glasses recorded: "+(data.water||0);
- document.getElementById("myBundle").textContent=data.bundle||"FREE";
-
- document.getElementById("challengeStatus").textContent=
- data.challengeDate===today()?"Today's mission completed ✓":"Your daily mission is ready.";
-
- document.getElementById("achievements").textContent=
- sessions>=1?"🏅 First activity completed!":"Your first activity achievement is waiting!";
-
- document.getElementById("history").innerHTML=(data.history||[])
- .slice(0,20)
- .map(h=>"<div class='card'><b>"+escapeText(h.name)+"</b><p>"+escapeText(h.date)+"</p></div>")
- .join("")||"No activities recorded yet.";
-
- renderMeals();
-}
-
-function today(){
- return new Date().toLocaleDateString("en-CA");
-}
-
-function escapeText(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function todayActivity(){
- const t=today();
- if(data.lastActivity!==t){
-  const yesterday=new Date();
-  yesterday.setDate(yesterday.getDate()-1);
-  const y=yesterday.toLocaleDateString("en-CA");
-  data.streak=data.lastActivity===y?(data.streak||0)+1:1;
-  data.lastActivity=t;
- }
-}
-
-// WORKOUTS WITH VIDEOS
+let xp=parseInt(localStorage.getItem('fz_xp')||'0'), wc=parseInt(localStorage.getItem('fz_wc')||'0');
+let bundle=localStorage.getItem('fz_bundle')||'FREE';
+let sec=30,total=30,timer=null,current='';
 const workouts=[
- ["Push-Up Power","Upper body","Upper-body movement.","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600","IODxDxX7oi0",45],
- ["Bigger Arms","Upper body","Arm workout.","https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600","ykJmrZ5v0Oo",45],
- ["Shoulder Power","Upper body","Shoulder workout.","https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600","3VcKaXpzqRo",40],
- ["Squats","Lower body","Learn squat technique.","https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600","YaXPRqUwItQ",40],
- ["Glute + Legs","Lower body","Leg and glute movements.","https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600","5qjqQTYJb9o",40],
- ["Core Basics","Core","Core stability movements.","https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600","1f8yoFFdkcY",40],
- ["Plank","Core","Core stability exercise.","https://images.unsplash.com/photo-1567598508481-65985588e295?w=600","pSHjTRCQxAA",30],
- ["Cardio","Cardio","Follow a cardio routine.","https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600","cZy38H2y-6U",45],
- ["Dance Cardio","Cardio","Enjoy a dance break.","https://images.unsplash.com/photo-1547153760-18fc86324498?w=600","50L5s3bZp4k",45],
- ["Yoga Stretch","Stretching","Gentle stretching.","https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600","4pKly2JojMw",45],
- ["Full Body Stretch","Stretching","Gentle full-body stretch.","https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600","4pKly2JojMw",40]
+["Push-Up Power","Upper body","100 push-ups. Chest + arms.","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80","https://www.youtube.com/embed/IODxDxX7oi0",60],
+["Bigger Arms","Upper body","Curls + dips. Grow your arms.","https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80","https://www.youtube.com/embed/ykJmrZ5v0Oo",60],
+["Shoulder Power","Upper body","Strong shoulders.","https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=80","https://www.youtube.com/embed/3VcKaXpzqRo",45],
+["Leg Day Destroyer","Lower body","Squats + lunges. Legs on fire!","https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80","https://www.youtube.com/embed/YaXPRqUwItQ",60],
+["Squats","Lower body","Perfect squat form.","https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80","https://www.youtube.com/embed/YaXPRqUwItQ",45],
+["Glute + Legs","Lower body","Glute bridges + lunges.","https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600&q=80","https://www.youtube.com/embed/5qjqQTYJb9o",45],
+["6-Pack Abs","Core","Plank + crunches + leg raises.","https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80","https://www.youtube.com/embed/1f8yoFFdkcY",60],
+["Plank Challenge","Core","Hold plank. Strong core.","https://images.unsplash.com/photo-1567598508481-65985588e295?w=600&q=80","https://www.youtube.com/embed/pSHjTRCQxAA",30],
+["Cardio Burn","Cardio","Burpees + jacks. Burn fat!","https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600&q=80","https://www.youtube.com/embed/cZy38H2y-6U",60],
+["Dance Cardio","Cardio","Fun dance workout.","https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80","https://www.youtube.com/embed/50L5s3bZp4k",60],
+["Yoga Stretch","Stretching","Relax + stretch full body.","https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80","https://www.youtube.com/embed/4pKly2JojMw",60],
+["Full Body Stretch","Stretching","Morning stretch routine.","https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&q=80","https://www.youtube.com/embed/4pKly2JojMw",45]
 ];
-
-function renderWorkouts(cat="All"){
- const list=document.getElementById("workoutList");
- list.innerHTML="";
- workouts.filter(w=>cat==="All"||w[1]===cat).forEach(w=>{
-  const d=document.createElement("div");
-  d.className="work";
-  d.innerHTML=`
-  <img src="${w[3]}" alt="">
-  <div class="workIn">
-   <span class="tag">${w[1].toUpperCase()}</span>
-   <h3>${w[0]}</h3>
-   <p>${w[2]}</p>
-   <button>▶ WATCH + START</button>
-  </div>`;
-  d.querySelector("button").onclick=()=>openWorkout(w);
-  list.appendChild(d);
- });
-}
-
-document.querySelectorAll("#cats button").forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll("#cats button").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  renderWorkouts(b.dataset.c);
- };
-});
-
-function openWorkout(w){
- if(!requireLogin())return;
- currentWorkout=w;
- workTotal=w[5];
- workRemaining=workTotal;
- document.getElementById("mTitle").textContent=w[0];
- document.getElementById("mDesc").textContent=w[2]+" • "+w[1];
- document.getElementById("mImg").src=w[3];
- document.getElementById("mVideo").src="https://www.youtube.com/embed/"+w[4];
- document.getElementById("modal").classList.add("open");
- displayWorkTimer();
-}
-
-function closeModal(){
- document.getElementById("modal").classList.remove("open");
- document.getElementById("mVideo").src="";
- pauseWorkTimer();
-}
-
-function displayWorkTimer(){
- const m=String(Math.floor(workRemaining/60)).padStart(2,"0");
- const s=String(workRemaining%60).padStart(2,"0");
- document.getElemen
+function render(cat){let list=document.getElementById('list');list.innerHTML='';workouts.filter(w=>cat==='All'||w[1]===cat).forEach(w=>{let d=document.createElement('div');d.className='work';d.innerHTML=`<img src="${w[3]}"><div class="workIn"><span class="tag">${w[1].toUpperCase()}</span><h3>${w[0]}</h3><p>${w[2]}</p><button class="primary gold" style="padding:10px">▶ Watch + Start</button></div>`;d.onclick=()=>openWorkout(w);list.appendChild(d)})}
+document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.c)});
+function openWorkout(w){current=w[0];document.getElementById('mTitle').textContent=w[0];document.getElementById('mDesc').textContent=w[2]+' • '+w[1];document.getElementById('mImg').src=w[3];document.getElementById('mVideo').src=w[4]+'?autoplay=1&rel=0';setTimer(w[5]);document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('mVideo').src='';clearInterval(timer);timer=null}
+function setTimer(s){clearInterval(timer);timer=null;sec=s;total=s;showTimer()}
+function showTimer(){let m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s;document.getElementById('bar').style.width=(100-(sec/total*100))+'%'}
+document.getElementById('startBtn').onclick=()=>{if(timer)return;timer=setInterval(()=>{sec--;showTimer();if(sec<=0){clearInterval(timer);timer=null;if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('🎉 Done! Great job!')}},1000)};
+document.getElementById('pauseBtn').onclick=()=>{clearInterval(timer);timer=null};
+document.getElementById('resetBtn').onclick=()=>setTimer(total);
+function addXP(n,msg){xp+=n;localStorage.setItem('fz_xp',xp);update();alert('✅ +'+n+' XP - '+msg)}
+function finishWorkout(){wc++;xp+=20;localStorage.setItem('fz_wc',wc);localStorage.setItem('fz_xp',xp);update();closeModal();alert('✅ Workout done! +20 XP 🔥')}
+function update(){document.getElementById('xp').textContent=xp;document.getElementById('wcount').textContent=wc;document.getElementById('lvl').textContent=Math.floor(xp/500)+1;document.getElementById('myBundle').textContent=bundle}
+function pickBundle(b){bundle=b;localStorage.setItem('fz_bundle',b);update();alert('✅ You picked: '+b+'\nWe will contact you for payment soon!')}
+render('All');update();
+</script>
+</body>
+</html>
